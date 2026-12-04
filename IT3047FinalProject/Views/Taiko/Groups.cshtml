@@ -1,0 +1,33 @@
+﻿@model IEnumerable<TaikoGroup>
+@{
+    ViewData["Title"] = "Taiko Groups";
+}
+<h1>Taiko Groups</h1>
+
+<table class="table table-hover table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Name)</th>
+            <th>@Html.DisplayNameFor(m => m.City)</th>
+            <th>@Html.DisplayNameFor(m => m.State)</th>
+            <th>@Html.DisplayNameFor(m => m.Description)</th>
+            <th>@Html.DisplayNameFor(m => m.Website)</th>
+            <th>@Html.DisplayNameFor(m => m.ContactEmail)</th>
+            <th>@Html.DisplayNameFor(m => m.ContactPhone)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.Name</td>
+                <td>@g.City</td>
+                <td>@g.State</td>
+                <td>@g.Description</td>
+                <td><a href="@g.Website" target="_blank">@g.Website</a></td>
+                <td><a href="mailto:@g.ContactEmail">@g.ContactEmail</a></td>
+                <td>@g.ContactPhone</td>
+            </tr>
+        }
+    </tbody>
+</table>
